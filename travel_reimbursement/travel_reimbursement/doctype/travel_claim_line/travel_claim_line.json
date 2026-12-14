@@ -1,0 +1,252 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "travel_mode",
+  "trip_date",
+  "origin",
+  "destination",
+  "official_km",
+  "actual_fare",
+  "amount",
+  "sec_purpose",
+  "business_purpose",
+  "is_home_office_commute",
+  "commute_exception",
+  "sec_amount",
+  "applicable_rate",
+  "rate_master",
+  "col_amount",
+  "sanctioned_amount",
+  "sec_evidence",
+  "no_formal_bill",
+  "self_declaration",
+  "evidence_type",
+  "evidence_attachment",
+  "col_evidence",
+  "evidence_amount",
+  "transaction_reference",
+  "transaction_date",
+  "evidence_verification_status",
+  "sec_alloc",
+  "cost_center",
+  "project",
+  "col_alloc",
+  "customer"
+ ],
+ "fields": [
+  {
+   "fieldname": "travel_mode",
+   "fieldtype": "Select",
+   "label": "Travel Mode",
+   "options": "Car\nTwo-Wheeler\nMetro\nRail\nBus\nAuto\nE-rickshaw\nTaxi\nToll\nParking\nOther",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "trip_date",
+   "fieldtype": "Date",
+   "label": "Trip Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "origin",
+   "fieldtype": "Data",
+   "label": "Origin",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "destination",
+   "fieldtype": "Data",
+   "label": "Destination",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "official_km",
+   "fieldtype": "Float",
+   "label": "Official KM",
+   "in_list_view": 1,
+   "columns": 1,
+   "depends_on": "eval:[\"Car\",\"Two-Wheeler\"].includes(doc.travel_mode)"
+  },
+  {
+   "fieldname": "actual_fare",
+   "fieldtype": "Currency",
+   "label": "Actual Fare",
+   "in_list_view": 1,
+   "columns": 1,
+   "depends_on": "eval:![\"Car\",\"Two-Wheeler\"].includes(doc.travel_mode)"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Claimed Amount",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "sec_purpose",
+   "fieldtype": "Section Break",
+   "label": "Purpose"
+  },
+  {
+   "fieldname": "business_purpose",
+   "fieldtype": "Small Text",
+   "label": "Business Purpose"
+  },
+  {
+   "fieldname": "is_home_office_commute",
+   "fieldtype": "Check",
+   "label": "This is a Home-to-Office Commute",
+   "description": "Not reimbursable unless a Commute Exception covers the date."
+  },
+  {
+   "fieldname": "commute_exception",
+   "fieldtype": "Link",
+   "label": "Commute Exception",
+   "options": "Travel Commute Exception",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sec_amount",
+   "fieldtype": "Section Break",
+   "label": "Calculation"
+  },
+  {
+   "fieldname": "applicable_rate",
+   "fieldtype": "Currency",
+   "label": "Applied Rate per KM",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "eval:[\"Car\",\"Two-Wheeler\"].includes(doc.travel_mode)"
+  },
+  {
+   "fieldname": "rate_master",
+   "fieldtype": "Link",
+   "label": "Rate Record",
+   "options": "Travel Rate Master",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "eval:[\"Car\",\"Two-Wheeler\"].includes(doc.travel_mode)"
+  },
+  {
+   "fieldname": "col_amount",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sanctioned_amount",
+   "fieldtype": "Currency",
+   "label": "Sanctioned Amount",
+   "permlevel": 1,
+   "no_copy": 1,
+   "description": "Set by Finance during review. Cannot exceed the claimed amount."
+  },
+  {
+   "fieldname": "sec_evidence",
+   "fieldtype": "Section Break",
+   "label": "Evidence"
+  },
+  {
+   "fieldname": "no_formal_bill",
+   "fieldtype": "Check",
+   "label": "No Formal Bill",
+   "depends_on": "eval:![\"Car\",\"Two-Wheeler\"].includes(doc.travel_mode)",
+   "description": "Tick when the provider issued no receipt; attach Paytm/UPI/bank/app screenshot."
+  },
+  {
+   "fieldname": "self_declaration",
+   "fieldtype": "Check",
+   "label": "Self Declaration (no digital evidence)",
+   "depends_on": "eval:doc.no_formal_bill",
+   "description": "Only if policy settings allow it. Logged as a High-severity exception."
+  },
+  {
+   "fieldname": "evidence_type",
+   "fieldtype": "Select",
+   "label": "Evidence Type",
+   "options": "\nReceipt\nTicket\nPaytm\nUPI\nBank\nApp\nOther"
+  },
+  {
+   "fieldname": "evidence_attachment",
+   "fieldtype": "Attach",
+   "label": "Evidence Attachment"
+  },
+  {
+   "fieldname": "col_evidence",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "evidence_amount",
+   "fieldtype": "Currency",
+   "label": "Amount Shown on Evidence"
+  },
+  {
+   "fieldname": "transaction_reference",
+   "fieldtype": "Data",
+   "label": "Transaction Reference"
+  },
+  {
+   "fieldname": "transaction_date",
+   "fieldtype": "Date",
+   "label": "Transaction Date"
+  },
+  {
+   "fieldname": "evidence_verification_status",
+   "fieldtype": "Select",
+   "label": "Evidence Verification",
+   "options": "Pending\nVerified\nUnclear\nRejected",
+   "default": "Pending",
+   "permlevel": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sec_alloc",
+   "fieldtype": "Section Break",
+   "label": "Allocation"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Centre",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "col_alloc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Travel Reimbursement",
+ "name": "Travel Claim Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

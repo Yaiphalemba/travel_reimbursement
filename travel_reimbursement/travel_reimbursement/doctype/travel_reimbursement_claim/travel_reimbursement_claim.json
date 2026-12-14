@@ -1,0 +1,503 @@
+{
+ "actions": [],
+ "autoname": "TRC-.YYYY.-.#####",
+ "creation": "2026-12-08 12:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sec_employee",
+  "employee",
+  "employee_name",
+  "department",
+  "company",
+  "employee_user",
+  "manager_approver",
+  "col_dates",
+  "posting_date",
+  "from_date",
+  "to_date",
+  "workflow_state",
+  "sec_alloc",
+  "cost_center",
+  "col_alloc1",
+  "project",
+  "col_alloc2",
+  "customer",
+  "sec_lines",
+  "evidence_help",
+  "lines",
+  "sec_totals",
+  "total_km",
+  "total_mileage_amount",
+  "col_tot",
+  "total_fare_amount",
+  "total_claimed_amount",
+  "col_tot2",
+  "total_sanctioned_amount",
+  "open_exception_count",
+  "sec_decl",
+  "declaration_html",
+  "declaration_accepted",
+  "sec_review",
+  "manager_remarks",
+  "return_reason",
+  "col_review",
+  "rejection_reason",
+  "finance_remarks",
+  "sec_processing",
+  "expense_claim",
+  "payment_reference",
+  "col_proc",
+  "payment_date",
+  "processed_on",
+  "last_action_on",
+  "sec_links",
+  "corrected_from",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "sec_employee",
+   "fieldtype": "Section Break",
+   "label": "Employee"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Department",
+   "options": "Department",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "employee_user",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Employee User",
+   "no_copy": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "manager_approver",
+   "fieldtype": "Link",
+   "label": "Manager Approver",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "col_dates",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "Claim Period From"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "Claim Period To"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Workflow State",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "sec_alloc",
+   "fieldtype": "Section Break",
+   "label": "Allocation"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Centre",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "col_alloc1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "col_alloc2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "sec_lines",
+   "fieldtype": "Section Break",
+   "label": "Trips & Expenses"
+  },
+  {
+   "fieldname": "evidence_help",
+   "fieldtype": "HTML",
+   "label": "Evidence Help"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Trips & Expenses",
+   "options": "Travel Claim Line",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sec_totals",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "total_km",
+   "fieldtype": "Float",
+   "label": "Total Mileage KM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_mileage_amount",
+   "fieldtype": "Currency",
+   "label": "Mileage Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_tot",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_fare_amount",
+   "fieldtype": "Currency",
+   "label": "Actual-Fare Amount",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_claimed_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Claimed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_tot2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_sanctioned_amount",
+   "fieldtype": "Currency",
+   "label": "Total Sanctioned",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "open_exception_count",
+   "fieldtype": "Int",
+   "label": "Open Exceptions",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_decl",
+   "fieldtype": "Section Break",
+   "label": "Employee Declaration"
+  },
+  {
+   "fieldname": "declaration_html",
+   "fieldtype": "HTML",
+   "label": "Declaration"
+  },
+  {
+   "default": "0",
+   "fieldname": "declaration_accepted",
+   "fieldtype": "Check",
+   "label": "I accept the declaration above",
+   "no_copy": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec_review",
+   "fieldtype": "Section Break",
+   "label": "Review"
+  },
+  {
+   "fieldname": "manager_remarks",
+   "fieldtype": "Small Text",
+   "label": "Manager Remarks",
+   "no_copy": 1
+  },
+  {
+   "description": "Kept for audit even after the employee corrects and resubmits.",
+   "fieldname": "return_reason",
+   "fieldtype": "Small Text",
+   "label": "Return Reason",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "col_review",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason",
+   "no_copy": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "finance_remarks",
+   "fieldtype": "Small Text",
+   "label": "Finance Remarks",
+   "no_copy": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec_processing",
+   "fieldtype": "Section Break",
+   "label": "Processing"
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "HRMS Expense Claim created from this claim (optional).",
+   "fieldname": "expense_claim",
+   "fieldtype": "Data",
+   "label": "Expense Claim",
+   "no_copy": 1,
+   "options": "Expense Claim",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "payment_reference",
+   "fieldtype": "Data",
+   "label": "Payment Reference",
+   "no_copy": 1,
+   "options": "Payment Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_proc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "payment_date",
+   "fieldtype": "Date",
+   "label": "Payment Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "processed_on",
+   "fieldtype": "Datetime",
+   "label": "Processed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_action_on",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "label": "Last Action On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec_links",
+   "fieldtype": "Section Break",
+   "label": "References"
+  },
+  {
+   "description": "Set when this claim was created from a rejected one.",
+   "fieldname": "corrected_from",
+   "fieldtype": "Link",
+   "label": "Corrected From",
+   "no_copy": 1,
+   "options": "Travel Reimbursement Claim",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Travel Reimbursement Claim",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [
+  {
+   "group": "Review",
+   "link_doctype": "Travel Claim Exception",
+   "link_fieldname": "claim"
+  }
+ ],
+ "modified": "2026-12-14 14:18:42.733577",
+ "modified_by": "Administrator",
+ "module": "Travel Reimbursement",
+ "name": "Travel Reimbursement Claim",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Travel Employee",
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Travel Approver",
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Travel Finance",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Travel Policy Admin",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Travel Auditor"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Travel Finance",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Travel Policy Admin",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Travel Employee"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Travel Approver"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Travel Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "employee_name,employee,workflow_state",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 1
+}

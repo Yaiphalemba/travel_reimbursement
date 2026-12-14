@@ -1,0 +1,41 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2026-12-08 12:00:00.000000",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Travel Reimbursement",
+ "name": "Travel Claim Register",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Travel Reimbursement Claim",
+ "report_name": "Travel Claim Register",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Travel Policy Admin"
+  },
+  {
+   "role": "Travel Finance"
+  },
+  {
+   "role": "Travel Auditor"
+  },
+  {
+   "role": "Travel Approver"
+  },
+  {
+   "role": "Travel Employee"
+  }
+ ]
+}

@@ -3,7 +3,7 @@ name = "travel_reimbursement"
 authors = [
     { name = "Rapifuzz", email = "mangshatabams@rapifuzz.com"}
 ]
-description = "Travel and Local Conveyance App"
+description = "Travel & Local Conveyance Reimbursement for ERPNext/Frappe: mileage rate engine, evidence rules, approval workflow, exceptions and reports."
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]

@@ -84,6 +84,9 @@ app_license = "mit"
 
 # before_install = "travel_reimbursement.install.before_install"
 # after_install = "travel_reimbursement.install.after_install"
+before_install = "travel_reimbursement.install.before_install"
+after_install = "travel_reimbursement.install.after_install"
+after_migrate = "travel_reimbursement.install.after_migrate"
 
 # Uninstallation
 # ------------
@@ -120,10 +123,18 @@ app_license = "mit"
 # permission_query_conditions = {
 # 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
 # }
+permission_query_conditions = {
+    "Travel Reimbursement Claim": "travel_reimbursement.permissions.claim_query_conditions",
+    "Travel Claim Exception": "travel_reimbursement.permissions.exception_query_conditions",
+}
 #
 # has_permission = {
 # 	"Event": "frappe.desk.doctype.event.event.has_permission",
 # }
+has_permission = {
+    "Travel Reimbursement Claim": "travel_reimbursement.permissions.claim_has_permission",
+    "Travel Claim Exception": "travel_reimbursement.permissions.exception_has_permission",
+}
 
 # DocType Class
 # ---------------
@@ -144,6 +155,18 @@ app_license = "mit"
 # 		"on_trash": "method"
 # 	}
 # }
+doc_events = {
+    "File": {"validate": "travel_reimbursement.utils.evidence_validation.validate_evidence_file"},
+    # Keep Payment Reference / Payment Date on the claim in step with real payments.
+    "Payment Entry": {
+        "on_submit": "travel_reimbursement.utils.payments.on_payment_doc_change",
+        "on_cancel": "travel_reimbursement.utils.payments.on_payment_doc_change",
+    },
+    "Journal Entry": {
+        "on_submit": "travel_reimbursement.utils.payments.on_payment_doc_change",
+        "on_cancel": "travel_reimbursement.utils.payments.on_payment_doc_change",
+    },
+}
 
 # Scheduled Tasks
 # ---------------
@@ -165,6 +188,11 @@ app_license = "mit"
 # 		"travel_reimbursement.tasks.monthly"
 # 	],
 # }
+scheduler_events = {
+    "daily": ["travel_reimbursement.tasks.daily"],
+    "weekly": ["travel_reimbursement.tasks.weekly"],
+    "monthly": ["travel_reimbursement.tasks.monthly"],
+}
 
 # Testing
 # -------
@@ -193,6 +221,7 @@ app_license = "mit"
 # -----------------------------------------------------------
 
 # ignore_links_on_delete = ["Communication", "ToDo"]
+ignore_links_on_delete = ["Travel Claim Exception"]
 
 # Request Events
 # ----------------

@@ -1,0 +1,348 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sec_period",
+  "max_claim_period_days",
+  "max_days_after_trip",
+  "col_period",
+  "allow_future_trip_dates",
+  "require_cost_center",
+  "default_manager_approver",
+  "sec_evidence",
+  "require_evidence_for_no_formal_bill",
+  "allow_self_declaration_without_evidence",
+  "require_evidence_for_toll_parking",
+  "require_evidence_for_actual_fare",
+  "mandatory_evidence_threshold",
+  "col_evidence",
+  "require_evidence_amount",
+  "evidence_amount_tolerance",
+  "evidence_date_window_days",
+  "allowed_file_extensions",
+  "max_attachment_size_mb",
+  "sec_texts",
+  "evidence_reminder",
+  "declaration_text",
+  "sec_commute",
+  "block_home_to_office_commute",
+  "col_commute",
+  "home_keywords",
+  "office_keywords",
+  "sec_flags",
+  "duplicate_check_enabled",
+  "block_finance_approval_on_high_severity",
+  "col_flags",
+  "high_distance_km_threshold",
+  "high_value_line_threshold",
+  "high_claim_total_threshold",
+  "sec_notify",
+  "notify_employee_on_status_change",
+  "approver_ageing_days",
+  "col_notify",
+  "exception_ageing_days",
+  "send_monthly_summary",
+  "sec_accounting",
+  "accounting_help",
+  "expense_mappings"
+ ],
+ "fields": [
+  {
+   "fieldname": "sec_period",
+   "fieldtype": "Section Break",
+   "label": "Claim Period & Submission"
+  },
+  {
+   "fieldname": "max_claim_period_days",
+   "fieldtype": "Int",
+   "label": "Max Claim Period (days)",
+   "default": "31",
+   "description": "A single claim may cover at most this many days. 0 = no limit."
+  },
+  {
+   "fieldname": "max_days_after_trip",
+   "fieldtype": "Int",
+   "label": "Max Days After Trip",
+   "default": "60",
+   "description": "Trips older than this cannot be submitted. 0 = no limit."
+  },
+  {
+   "fieldname": "col_period",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_future_trip_dates",
+   "fieldtype": "Check",
+   "label": "Allow Future Trip Dates",
+   "default": "0"
+  },
+  {
+   "fieldname": "require_cost_center",
+   "fieldtype": "Check",
+   "label": "Require Cost Centre",
+   "default": "0",
+   "description": "Cost Centre on the claim or on every line."
+  },
+  {
+   "fieldname": "default_manager_approver",
+   "fieldtype": "Link",
+   "label": "Default Manager Approver",
+   "options": "User",
+   "description": "Fallback when the Employee has no Expense Approver / Reports To user."
+  },
+  {
+   "fieldname": "sec_evidence",
+   "fieldtype": "Section Break",
+   "label": "Evidence Rules"
+  },
+  {
+   "fieldname": "require_evidence_for_no_formal_bill",
+   "fieldtype": "Check",
+   "label": "Require Evidence for 'No Formal Bill'",
+   "default": "1"
+  },
+  {
+   "fieldname": "allow_self_declaration_without_evidence",
+   "fieldtype": "Check",
+   "label": "Allow Self-Declaration (Finance-approved exception)",
+   "default": "0",
+   "description": "If on, a 'No Formal Bill' line may be submitted without an attachment when Self Declaration is ticked. It is logged as a High-severity exception for review."
+  },
+  {
+   "fieldname": "require_evidence_for_toll_parking",
+   "fieldtype": "Check",
+   "label": "Require Evidence for Toll / Parking",
+   "default": "1"
+  },
+  {
+   "fieldname": "require_evidence_for_actual_fare",
+   "fieldtype": "Check",
+   "label": "Require Evidence for All Actual-Fare Lines",
+   "default": "0"
+  },
+  {
+   "fieldname": "mandatory_evidence_threshold",
+   "fieldtype": "Currency",
+   "label": "Evidence Mandatory At or Above",
+   "default": "500",
+   "description": "Any actual-fare line at/above this amount needs evidence. 0 = disabled."
+  },
+  {
+   "fieldname": "col_evidence",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "require_evidence_amount",
+   "fieldtype": "Check",
+   "label": "Require Amount Shown on Evidence",
+   "default": "0",
+   "description": "Needed for the mismatch check to work on every attachment."
+  },
+  {
+   "fieldname": "evidence_amount_tolerance",
+   "fieldtype": "Currency",
+   "label": "Evidence Amount Tolerance",
+   "default": "0"
+  },
+  {
+   "fieldname": "evidence_date_window_days",
+   "fieldtype": "Int",
+   "label": "Evidence Date Window (days)",
+   "default": "1",
+   "description": "Flag evidence dated further than this from the trip date."
+  },
+  {
+   "fieldname": "allowed_file_extensions",
+   "fieldtype": "Data",
+   "label": "Allowed File Extensions",
+   "default": "png,jpg,jpeg,webp,pdf",
+   "description": "Comma separated."
+  },
+  {
+   "fieldname": "max_attachment_size_mb",
+   "fieldtype": "Float",
+   "label": "Max Attachment Size (MB)",
+   "default": "5"
+  },
+  {
+   "fieldname": "sec_texts",
+   "fieldtype": "Section Break",
+   "label": "Texts Shown to Employees"
+  },
+  {
+   "fieldname": "evidence_reminder",
+   "fieldtype": "Small Text",
+   "label": "Evidence Reminder",
+   "default": "Payment screenshots must clearly show date/time, amount, transaction status and the merchant/payee or transaction reference. Do not crop or edit evidence. Enter the route and purpose in the trip row even if the screenshot does not show them."
+  },
+  {
+   "fieldname": "declaration_text",
+   "fieldtype": "Small Text",
+   "label": "Employee Declaration",
+   "default": "I confirm that the travel/expense claimed was incurred for official business, the information provided is accurate, the kilometres/fare are reasonable, and the same expense has not been claimed or reimbursed elsewhere."
+  },
+  {
+   "fieldname": "sec_commute",
+   "fieldtype": "Section Break",
+   "label": "Commute Rule"
+  },
+  {
+   "fieldname": "block_home_to_office_commute",
+   "fieldtype": "Check",
+   "label": "Block Home-to-Office Commute",
+   "default": "1",
+   "description": "Blocked unless a Travel Commute Exception covers the trip date (BR-008)."
+  },
+  {
+   "fieldname": "col_commute",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "home_keywords",
+   "fieldtype": "Small Text",
+   "label": "Home Keywords",
+   "default": "home, residence",
+   "description": "Comma separated; matched against Origin/Destination."
+  },
+  {
+   "fieldname": "office_keywords",
+   "fieldtype": "Small Text",
+   "label": "Regular Office Keywords",
+   "default": "regular office, head office, hq",
+   "description": "Keep these specific: 'Client office' should NOT match."
+  },
+  {
+   "fieldname": "sec_flags",
+   "fieldtype": "Section Break",
+   "label": "Thresholds & Flags"
+  },
+  {
+   "fieldname": "duplicate_check_enabled",
+   "fieldtype": "Check",
+   "label": "Duplicate Detection",
+   "default": "1"
+  },
+  {
+   "fieldname": "block_finance_approval_on_high_severity",
+   "fieldtype": "Check",
+   "label": "Block Finance Approval on Open High-Severity Exceptions",
+   "default": "1"
+  },
+  {
+   "fieldname": "col_flags",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "high_distance_km_threshold",
+   "fieldtype": "Float",
+   "label": "High Distance (km)",
+   "default": "100",
+   "description": "0 = disabled."
+  },
+  {
+   "fieldname": "high_value_line_threshold",
+   "fieldtype": "Currency",
+   "label": "High Value Line",
+   "default": "2000",
+   "description": "0 = disabled."
+  },
+  {
+   "fieldname": "high_claim_total_threshold",
+   "fieldtype": "Currency",
+   "label": "High Claim Total",
+   "default": "10000",
+   "description": "0 = disabled."
+  },
+  {
+   "fieldname": "sec_notify",
+   "fieldtype": "Section Break",
+   "label": "Notifications & Schedules"
+  },
+  {
+   "fieldname": "notify_employee_on_status_change",
+   "fieldtype": "Check",
+   "label": "Notify Employee on Status Change",
+   "default": "1"
+  },
+  {
+   "fieldname": "approver_ageing_days",
+   "fieldtype": "Int",
+   "label": "Remind Approvers After (days)",
+   "default": "2",
+   "description": "0 = disabled."
+  },
+  {
+   "fieldname": "col_notify",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exception_ageing_days",
+   "fieldtype": "Int",
+   "label": "Remind Unresolved Exceptions After (days)",
+   "default": "3",
+   "description": "0 = disabled."
+  },
+  {
+   "fieldname": "send_monthly_summary",
+   "fieldtype": "Check",
+   "label": "Send Monthly Summary to Finance",
+   "default": "0"
+  },
+  {
+   "fieldname": "sec_accounting",
+   "fieldtype": "Section Break",
+   "label": "Accounting (ERPNext / HRMS Expense Claim)"
+  },
+  {
+   "fieldname": "accounting_help",
+   "fieldtype": "HTML",
+   "label": "Accounting Help",
+   "options": "<p class='text-muted'>Map each travel mode to an <b>Expense Claim Type</b> (HRMS). Finance must add the default expense account per company on those types. Used by 'Create Expense Claim' on approved claims.</p>"
+  },
+  {
+   "fieldname": "expense_mappings",
+   "fieldtype": "Table",
+   "label": "Expense Claim Type Mapping",
+   "options": "Travel Expense Mapping"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Travel Reimbursement",
+ "name": "Travel Policy Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "print": 1
+  },
+  {
+   "role": "Travel Policy Admin",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "print": 1
+  },
+  {
+   "role": "Travel Finance",
+   "permlevel": 0,
+   "read": 1
+  },
+  {
+   "role": "Travel Auditor",
+   "permlevel": 0,
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1
+}
